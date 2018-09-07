@@ -18,10 +18,10 @@ describe('<SingleItem/>', () => {
         request: { query: SINGLE_ITEM_QUERY, variables: { id: '123' } },
         result: { data },
       },
-      {
-        request: { query: CURRENT_USER_QUERY },
-        result: { data: { me: fakeUser() } },
-      },
+      // {
+      //   request: { query: CURRENT_USER_QUERY },
+      //   result: { data: { me: fakeUser() } },
+      // },
     ];
     const wrapper = mount(
       <MockedProvider mocks={mocks}>
