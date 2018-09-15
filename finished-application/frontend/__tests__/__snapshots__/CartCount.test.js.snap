@@ -1,7 +1,59 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<CartCount></CartCount> matches snapshot 1`] = `
-<styled.span>
+exports[`<CartCount/> matches the snapshot 1`] = `
+<CartCount__AnimationStyles>
+  <TransitionGroup
+    childFactory={[Function]}
+    component="div"
+  >
+    <CSSTransition
+      className="count"
+      classNames="count"
+      key="11"
+      timeout={
+        Object {
+          "enter": 400,
+          "exit": 400,
+        }
+      }
+      unmountOnExit={true}
+    >
+      <CartCount__Dot>
+        11
+      </CartCount__Dot>
+    </CSSTransition>
+  </TransitionGroup>
+</CartCount__AnimationStyles>
+`;
+
+exports[`<CartCount/> updates via props 1`] = `
+<CartCount__AnimationStyles>
+  <TransitionGroup
+    childFactory={[Function]}
+    component="div"
+  >
+    <CSSTransition
+      className="count"
+      classNames="count"
+      key="50"
+      timeout={
+        Object {
+          "enter": 400,
+          "exit": 400,
+        }
+      }
+      unmountOnExit={true}
+    >
+      <CartCount__Dot>
+        50
+      </CartCount__Dot>
+    </CSSTransition>
+  </TransitionGroup>
+</CartCount__AnimationStyles>
+`;
+
+exports[`<CartCount/> updates via props 2`] = `
+<CartCount__AnimationStyles>
   <TransitionGroup
     childFactory={[Function]}
     component="div"
@@ -18,188 +70,10 @@ exports[`<CartCount></CartCount> matches snapshot 1`] = `
       }
       unmountOnExit={true}
     >
-      <styled.div>
+      <CartCount__Dot>
         10
-      </styled.div>
+      </CartCount__Dot>
     </CSSTransition>
   </TransitionGroup>
-</styled.span>
-`;
-
-exports[`<CartCount></CartCount> updates via props 1`] = `
-<CartCount
-  count={50}
->
-  <styled.span>
-    <span
-      className="sc-bwzfXH fWZfOZ"
-    >
-      <TransitionGroup
-        childFactory={[Function]}
-        component="div"
-      >
-        <div>
-          <CSSTransition
-            className="count"
-            classNames="count"
-            in={true}
-            key=".$50"
-            onExited={[Function]}
-            timeout={
-              Object {
-                "enter": 400,
-                "exit": 400,
-              }
-            }
-            unmountOnExit={true}
-          >
-            <Transition
-              appear={false}
-              className="count"
-              enter={true}
-              exit={true}
-              in={true}
-              mountOnEnter={false}
-              onEnter={[Function]}
-              onEntered={[Function]}
-              onEntering={[Function]}
-              onExit={[Function]}
-              onExited={[Function]}
-              onExiting={[Function]}
-              timeout={
-                Object {
-                  "enter": 400,
-                  "exit": 400,
-                }
-              }
-              unmountOnExit={true}
-            >
-              <styled.div
-                className="count"
-              >
-                <div
-                  className="count sc-bdVaJa ldHGxH"
-                >
-                  50
-                </div>
-              </styled.div>
-            </Transition>
-          </CSSTransition>
-        </div>
-      </TransitionGroup>
-    </span>
-  </styled.span>
-</CartCount>
-`;
-
-exports[`<CartCount></CartCount> updates via props 2`] = `
-<CartCount
-  count={10}
->
-  <styled.span>
-    <span
-      className="sc-bwzfXH fWZfOZ"
-    >
-      <TransitionGroup
-        childFactory={[Function]}
-        component="div"
-      >
-        <div>
-          <CSSTransition
-            className="count"
-            classNames="count"
-            in={true}
-            key=".$10"
-            onExited={[Function]}
-            timeout={
-              Object {
-                "enter": 400,
-                "exit": 400,
-              }
-            }
-            unmountOnExit={true}
-          >
-            <Transition
-              appear={false}
-              className="count"
-              enter={true}
-              exit={true}
-              in={true}
-              mountOnEnter={false}
-              onEnter={[Function]}
-              onEntered={[Function]}
-              onEntering={[Function]}
-              onExit={[Function]}
-              onExited={[Function]}
-              onExiting={[Function]}
-              timeout={
-                Object {
-                  "enter": 400,
-                  "exit": 400,
-                }
-              }
-              unmountOnExit={true}
-            >
-              <styled.div
-                className="count"
-              >
-                <div
-                  className="count sc-bdVaJa ldHGxH"
-                >
-                  10
-                </div>
-              </styled.div>
-            </Transition>
-          </CSSTransition>
-          <CSSTransition
-            className="count"
-            classNames="count"
-            in={false}
-            key=".$50"
-            onExited={[Function]}
-            timeout={
-              Object {
-                "enter": 400,
-                "exit": 400,
-              }
-            }
-            unmountOnExit={true}
-          >
-            <Transition
-              appear={false}
-              className="count"
-              enter={true}
-              exit={true}
-              in={false}
-              mountOnEnter={false}
-              onEnter={[Function]}
-              onEntered={[Function]}
-              onEntering={[Function]}
-              onExit={[Function]}
-              onExited={[Function]}
-              onExiting={[Function]}
-              timeout={
-                Object {
-                  "enter": 400,
-                  "exit": 400,
-                }
-              }
-              unmountOnExit={true}
-            >
-              <styled.div
-                className="count"
-              >
-                <div
-                  className="count sc-bdVaJa ldHGxH"
-                >
-                  50
-                </div>
-              </styled.div>
-            </Transition>
-          </CSSTransition>
-        </div>
-      </TransitionGroup>
-    </span>
-  </styled.span>
-</CartCount>
+</CartCount__AnimationStyles>
 `;

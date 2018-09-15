@@ -1,14 +1,12 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<Item/> Renders and matches snapshot 1`] = `
-<styled.div
-  key="ABC123"
->
+exports[`<Item/> renders and matches the snapshot 1`] = `
+<ItemStyles__Item>
   <img
     alt="A Cool Item"
     src="dog.jpg"
   />
-  <styled.h3>
+  <Title>
     <Link
       href={
         Object {
@@ -23,10 +21,10 @@ exports[`<Item/> Renders and matches snapshot 1`] = `
         A Cool Item
       </a>
     </Link>
-  </styled.h3>
-  <styled.span>
-    $50
-  </styled.span>
+  </Title>
+  <PriceTag>
+    $40
+  </PriceTag>
   <p>
     This item is really cool!
   </p>
@@ -36,7 +34,7 @@ exports[`<Item/> Renders and matches snapshot 1`] = `
     <Link
       href={
         Object {
-          "pathname": "/update",
+          "pathname": "update",
           "query": Object {
             "id": "ABC123",
           },
@@ -52,7 +50,9 @@ exports[`<Item/> Renders and matches snapshot 1`] = `
     />
     <DeleteItem
       id="ABC123"
-    />
+    >
+      Delete This Item
+    </DeleteItem>
   </div>
-</styled.div>
+</ItemStyles__Item>
 `;

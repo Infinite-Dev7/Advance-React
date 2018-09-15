@@ -1,10 +1,12 @@
 import CreateItem from '../components/CreateItem';
 import PleaseSignIn from '../components/PleaseSignIn';
 
-const Add = () => (
-  <PleaseSignIn>
-    <CreateItem />
-  </PleaseSignIn>
+const Sell = props => (
+  <div>
+    <PleaseSignIn>
+      <CreateItem />
+    </PleaseSignIn>
+  </div>
 );
 
-export default Add;
+export default Sell;

@@ -1,10 +1,10 @@
 import Reset from '../components/Reset';
 
-const ResetPage = props => (
-  <>
-    <h2>So you wanna reset your password?</h2>
+const Sell = props => (
+  <div>
+    <p>Reset Your Password {props.query.resetToken}</p>
     <Reset resetToken={props.query.resetToken} />
-  </>
+  </div>
 );
 
-export default ResetPage;
+export default Sell;

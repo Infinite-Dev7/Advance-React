@@ -1,10 +1,12 @@
-import Permissions from '../components/Permissions';
 import PleaseSignIn from '../components/PleaseSignIn';
+import Permissions from '../components/Permissions';
 
-const ItemPage = () => (
-  <PleaseSignIn allowedPermissions={['ADMIN', 'PERMISSIONUPDATE']}>
-    <Permissions />
-  </PleaseSignIn>
+const PermissionsPage = props => (
+  <div>
+    <PleaseSignIn>
+      <Permissions />
+    </PleaseSignIn>
+  </div>
 );
 
-export default ItemPage;
+export default PermissionsPage;

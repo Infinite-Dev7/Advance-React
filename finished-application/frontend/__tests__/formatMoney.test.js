@@ -1,9 +1,11 @@
 import formatMoney from '../lib/formatMoney';
 
-describe('formatMoney', () => {
+describe('formatMoney Function', () => {
   it('works with fractional dollars', () => {
     expect(formatMoney(1)).toEqual('$0.01');
     expect(formatMoney(10)).toEqual('$0.10');
+    expect(formatMoney(9)).toEqual('$0.09');
+    expect(formatMoney(40)).toEqual('$0.40');
   });
 
   it('leaves cents off for whole dollars', () => {
@@ -16,6 +18,6 @@ describe('formatMoney', () => {
     expect(formatMoney(5012)).toEqual('$50.12');
     expect(formatMoney(101)).toEqual('$1.01');
     expect(formatMoney(110)).toEqual('$1.10');
-    expect(formatMoney(54345345)).toEqual('$543,453.45');
+    expect(formatMoney(20893749823749823749)).toEqual('$208,937,498,237,498,240.00');
   });
 });

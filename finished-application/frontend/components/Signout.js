@@ -11,15 +11,9 @@ const SIGN_OUT_MUTATION = gql`
   }
 `;
 
-class Signout extends Component {
-  render() {
-    return (
-      <Mutation mutation={SIGN_OUT_MUTATION} refetchQueries={[{ query: CURRENT_USER_QUERY }]}>
-        {signout => <button onClick={signout}>Sign Out</button>}
-      </Mutation>
-    );
-  }
-}
-
+const Signout = props => (
+  <Mutation mutation={SIGN_OUT_MUTATION} refetchQueries={[{ query: CURRENT_USER_QUERY }]}>
+    {signout => <button onClick={signout}>Sign Out</button>}
+  </Mutation>
+);
 export default Signout;
-export { SIGN_OUT_MUTATION };

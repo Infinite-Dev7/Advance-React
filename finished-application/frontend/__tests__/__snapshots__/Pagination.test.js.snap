@@ -1,8 +1,8 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<Pagination/> displays loading message 1`] = `
+exports[`<Pagination/> renders pagination for 18 items 1`] = `
 <div
-  className="sc-bdVaJa ijYKGd"
+  className="PaginationStyles-aduuar-0 ewJsCc"
   data-test="pagination"
 >
   <SideEffect(Head)>
@@ -25,26 +25,22 @@ exports[`<Pagination/> displays loading message 1`] = `
       href="items?page=0"
       onClick={[Function]}
     >
-      ←Prev
+      ← Prev
     </a>
   </Link>
   <p>
     Page 
-    <strong>
-      1
-       
-    </strong>
-     of 
-    <strong
+    1
+     of
+    <span
       className="totalPages"
     >
-      1
-    </strong>
+      5
+    </span>
+    !
   </p>
   <p>
-    <strong>
-      1
-    </strong>
+    18
      Items Total
   </p>
   <Link
@@ -59,7 +55,7 @@ exports[`<Pagination/> displays loading message 1`] = `
     prefetch={true}
   >
     <a
-      aria-disabled={true}
+      aria-disabled={false}
       className="next"
       href="items?page=2"
       onClick={[Function]}

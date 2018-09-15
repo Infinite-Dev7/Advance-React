@@ -1,8 +1,8 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<Order/> Renders the order 1`] = `
+exports[`<Order/> renders the order 1`] = `
 <div
-  className="sc-bwzfXH wJijb"
+  className="OrderStyles-sc-4oqalm-0 eDzsVm"
   data-test="order"
 >
   <SideEffect(Head)>
@@ -10,7 +10,7 @@ exports[`<Order/> Renders the order 1`] = `
   </SideEffect(Head)>
   <p>
     <span>
-      Order Id:
+      Order ID:
     </span>
     <span>
       ord123
@@ -29,7 +29,7 @@ exports[`<Order/> Renders the order 1`] = `
       Date
     </span>
     <span>
-      March 90, 2018 8:00 A
+      March 31, 2018 8:00 PM
     </span>
   </p>
   <p>
@@ -63,9 +63,7 @@ exports[`<Order/> Renders the order 1`] = `
         className="item-details"
       >
         <h2>
-           
           soluta non omnis consequatur enim quia autem
-           
         </h2>
         <p>
           Qty: 
@@ -76,12 +74,8 @@ exports[`<Order/> Renders the order 1`] = `
           $42.34
         </p>
         <p>
-          Subtotal: 
-          $42.34
-        </p>
-        <p>
           SubTotal: 
-          et modi tenetur amet modi reprehenderit omnis
+          $42.34
         </p>
         <p>
           et modi tenetur amet modi reprehenderit omnis
@@ -100,9 +94,7 @@ exports[`<Order/> Renders the order 1`] = `
         className="item-details"
       >
         <h2>
-           
           quia sed exercitationem omnis laborum exercitationem est
-           
         </h2>
         <p>
           Qty: 
@@ -113,12 +105,8 @@ exports[`<Order/> Renders the order 1`] = `
           $42.34
         </p>
         <p>
-          Subtotal: 
-          $42.34
-        </p>
-        <p>
           SubTotal: 
-          sapiente laudantium molestias assumenda quasi adipisci mollitia
+          $42.34
         </p>
         <p>
           sapiente laudantium molestias assumenda quasi adipisci mollitia

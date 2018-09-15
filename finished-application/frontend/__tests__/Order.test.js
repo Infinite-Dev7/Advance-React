@@ -1,4 +1,3 @@
-import React from 'react';
 import { mount } from 'enzyme';
 import toJSON from 'enzyme-to-json';
 import wait from 'waait';
@@ -8,32 +7,19 @@ import { fakeOrder } from '../lib/testUtils';
 
 const mocks = [
   {
-    request: { query: SINGLE_ORDER_QUERY, variables: { id: '123' } },
-    result: {
-      data: {
-        order: fakeOrder(),
-      },
-    },
+    request: { query: SINGLE_ORDER_QUERY, variables: { id: 'ord123' } },
+    result: { data: { order: fakeOrder() } },
   },
 ];
 
 describe('<Order/>', () => {
-  it('Renders loading state', async () => {
+  it('renders the order', async () => {
     const wrapper = mount(
       <MockedProvider mocks={mocks}>
-        <Order id="123" />
+        <Order id="ord123" />
       </MockedProvider>
     );
-    expect(wrapper.text()).toContain('Loading...');
-  });
-
-  it('Renders the order', async () => {
-    const wrapper = mount(
-      <MockedProvider mocks={mocks}>
-        <Order id="123" />
-      </MockedProvider>
-    );
-    await wait(50);
+    await wait();
     wrapper.update();
     const order = wrapper.find('div[data-test="order"]');
     expect(toJSON(order)).toMatchSnapshot();

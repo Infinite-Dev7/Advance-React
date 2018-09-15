@@ -11,20 +11,16 @@ const CURRENT_USER_QUERY = gql`
       permissions
       orders {
         id
-        charge
-        total
       }
       cart {
         id
         quantity
         item {
-          __typename
           id
-          title
           price
-          description
           image
-          largeImage
+          title
+          description
         }
       }
     }
@@ -33,7 +29,7 @@ const CURRENT_USER_QUERY = gql`
 
 const User = props => (
   <Query {...props} query={CURRENT_USER_QUERY}>
-    {result => props.children(result)}
+    {payload => props.children(payload)}
   </Query>
 );
 
