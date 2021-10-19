@@ -1,11 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MockedProvider } from '@apollo/react-testing';
-import waait from 'waait';
 import Nav from '../components/Nav';
 import { CURRENT_USER_QUERY } from '../components/User';
 import { fakeUser, fakeCartItem } from '../lib/testUtils';
-import { CartStateProvider } from '../components/LocalState';
+import { CartStateProvider } from '../lib/cartState';
 
+// Make some Mocks for being logged out, logged in, and loggedin with cart items
 const notSignedInMocks = [
   {
     request: { query: CURRENT_USER_QUERY },
@@ -25,36 +25,36 @@ const signedInMocksWithCartItems = [
     request: { query: CURRENT_USER_QUERY },
     result: {
       data: {
-        authenticatedItem: {
-          // This typename must be explicit because we use the `... on User` fragment
-          __typename: 'User',
-          ...fakeUser(),
+        authenticatedItem: fakeUser({
           cart: [fakeCartItem()],
-        },
+        }),
       },
     },
   },
 ];
 
 describe('<Nav/>', () => {
-  it('renders a minimal nav when signed out', async () => {
-    const { container } = render(
+  it('Renders and minimal nav when signed out', () => {
+    const { container, debug } = render(
       <CartStateProvider>
         <MockedProvider mocks={notSignedInMocks}>
           <Nav />
         </MockedProvider>
       </CartStateProvider>
     );
+    expect(container).toHaveTextContent('Sign In');
     expect(container).toMatchSnapshot();
+    const link = screen.getByText('Sign In');
+    expect(link).toHaveAttribute('href', '/signin');
+    const productsLink = screen.getByText('Products');
+    expect(productsLink).toBeInTheDocument();
+    expect(productsLink).toHaveAttribute('href', '/products');
   });
 
-  it('renders full nav when signed in', async () => {
-    const { container } = render(
+  it('renders a full nav when signed in', async () => {
+    const { container, debug } = render(
       <CartStateProvider>
-        <MockedProvider
-          mocks={signedInMocks}
-          defaultOptions={{ watchQuery: { fetchPolicy: 'no-cache' } }}
-        >
+        <MockedProvider mocks={signedInMocks}>
           <Nav />
         </MockedProvider>
       </CartStateProvider>
@@ -65,13 +65,10 @@ describe('<Nav/>', () => {
     expect(container).toHaveTextContent('My Cart');
   });
 
-  it('renders the amount of items in the cart', async () => {
-    render(
+  it('rendres the amount of items in the cart', async () => {
+    const { container, debug } = render(
       <CartStateProvider>
-        <MockedProvider
-          mocks={signedInMocksWithCartItems}
-          defaultOptions={{ watchQuery: { fetchPolicy: 'no-cache' } }}
-        >
+        <MockedProvider mocks={signedInMocksWithCartItems}>
           <Nav />
         </MockedProvider>
       </CartStateProvider>

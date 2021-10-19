@@ -1,18 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<Nav/> renders a minimal nav when signed out 1`] = `
+exports[`<Nav/> Renders and minimal nav when signed out 1`] = `
 <div>
   <ul
-    class="NavStyles-sc-11c0d2g-0 kIkwEG"
-    data-testid="nav"
+    class="NavStyles-sc-11c0d2g-0 iHeYF"
   >
     <a
       href="/products"
     >
-      Shop
+      Products
     </a>
     <a
-      href="/signup"
+      href="/signin"
     >
       Sign In
     </a>
@@ -20,16 +19,15 @@ exports[`<Nav/> renders a minimal nav when signed out 1`] = `
 </div>
 `;
 
-exports[`<Nav/> renders full nav when signed in 1`] = `
+exports[`<Nav/> renders a full nav when signed in 1`] = `
 <div>
   <ul
-    class="NavStyles-sc-11c0d2g-0 kIkwEG"
-    data-testid="nav"
+    class="NavStyles-sc-11c0d2g-0 iHeYF"
   >
     <a
       href="/products"
     >
-      Shop
+      Products
     </a>
     <a
       href="/sell"
@@ -42,7 +40,7 @@ exports[`<Nav/> renders full nav when signed in 1`] = `
       Orders
     </a>
     <a
-      href="/me"
+      href="/account"
     >
       Account
     </a>
@@ -56,11 +54,11 @@ exports[`<Nav/> renders full nav when signed in 1`] = `
     >
       My Cart
       <span
-        class="CartCount__AnimationStyles-xxvp4g-0 iqpOAB"
+        class="CartCount__AnimationStyles-sc-xxvp4g-1 lcWlXV"
       >
         <div>
           <div
-            class="CartCount__Dot-xxvp4g-1 eYNabh count"
+            class="CartCount__Dot-sc-xxvp4g-0 dgAiAu count"
           >
             0
           </div>

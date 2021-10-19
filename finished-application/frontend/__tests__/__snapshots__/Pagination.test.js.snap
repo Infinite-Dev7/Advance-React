@@ -3,12 +3,11 @@
 exports[`<Pagination/> renders pagination for 18 items 1`] = `
 <div>
   <div
-    class="PaginationStyles-aduuar-0 lmlpoS"
+    class="PaginationStyles-sc-aduuar-0 RkPQu"
     data-testid="pagination"
   >
     <a
       aria-disabled="true"
-      class="prev"
       href="/products/0"
     >
       ← Prev
@@ -16,13 +15,11 @@ exports[`<Pagination/> renders pagination for 18 items 1`] = `
     <p>
       Page 
       1
-       of
-       
+       of 
       <span
-        class="totalPages"
-        data-testid="totalPages"
+        data-testid="pageCount"
       >
-        5
+        9
       </span>
     </p>
     <p>
@@ -31,7 +28,6 @@ exports[`<Pagination/> renders pagination for 18 items 1`] = `
     </p>
     <a
       aria-disabled="false"
-      class="next"
       href="/products/2"
     >
       Next →

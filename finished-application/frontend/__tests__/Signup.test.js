@@ -1,20 +1,22 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { MockedProvider } from '@apollo/react-testing';
-import Signup, { SIGNUP_MUTATION } from '../components/Signup';
+import userEvent from '@testing-library/user-event';
+import wait from 'waait';
+import Signup, { SIGNUP_MUTATION } from '../components/SignUp';
 import { CURRENT_USER_QUERY } from '../components/User';
 import { fakeUser } from '../lib/testUtils';
 
 const me = fakeUser();
+const password = 'wes';
 const mocks = [
-  // signup mock mutation
+  // Mutation Mock
   {
     request: {
       query: SIGNUP_MUTATION,
       variables: {
         name: me.name,
         email: me.email,
-        password: 'wes',
+        password,
       },
     },
     result: {
@@ -28,15 +30,15 @@ const mocks = [
       },
     },
   },
-  // current user query mock
-  {
-    request: { query: CURRENT_USER_QUERY },
-    result: { data: { authenticatedItem: me } },
-  },
+  // Current user mock
+  // {
+  //   request: { query: CURRENT_USER_QUERY },
+  //   result: { data: { authenticatedItem: me } },
+  // },
 ];
 
-describe('<Signup/>', () => {
-  it('renders and matches snapshot', async () => {
+describe('<SignUp/>', () => {
+  it('render and matches snapshot', () => {
     const { container } = render(
       <MockedProvider>
         <Signup />
@@ -44,20 +46,20 @@ describe('<Signup/>', () => {
     );
     expect(container).toMatchSnapshot();
   });
-
   it('calls the mutation properly', async () => {
-    const { container } = render(
+    const { container, debug } = render(
       <MockedProvider mocks={mocks}>
         <Signup />
       </MockedProvider>
     );
-    await userEvent.type(screen.getByPlaceholderText('name'), me.name);
-    await userEvent.type(screen.getByPlaceholderText('email'), me.email);
-    await userEvent.type(screen.getByPlaceholderText('password'), 'wes');
+    // Type into the boxes
+    await userEvent.type(screen.getByPlaceholderText(/name/i), me.name);
+    await userEvent.type(screen.getByPlaceholderText(/email/i), me.email);
+    await userEvent.type(screen.getByPlaceholderText(/password/i), password);
+    // Click the submit
     await userEvent.click(screen.getByText('Sign Up!'));
-    // loading state
-    expect(screen.getByTestId('loading')).toHaveAttribute('aria-busy', 'true');
-    expect(screen.getByTestId('loading')).toHaveAttribute('disabled');
-    await screen.findByText(`Signed up with ${me.email} — Please Sign In now`);
+    await screen.findByText(
+      `Signed up with ${me.email} - Please Go Head and Sign in!`
+    );
   });
 });

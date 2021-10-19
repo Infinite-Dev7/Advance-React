@@ -3,20 +3,18 @@
 exports[`<CreateProduct/> renders and matches snapshot 1`] = `
 <div>
   <form
-    class="Form-sc-1xszr8q-0 ftBRXq"
-    data-testid="form"
+    class="Form-sc-1xszr8q-0 gBNtYT"
   >
     <fieldset
       aria-busy="false"
     >
       <label
-        for="file"
+        for="image"
       >
         Image
         <input
-          id="file"
+          id="image"
           name="image"
-          placeholder="Upload an image"
           required=""
           type="file"
         />
@@ -29,7 +27,6 @@ exports[`<CreateProduct/> renders and matches snapshot 1`] = `
           id="name"
           name="name"
           placeholder="Name"
-          required=""
           type="text"
           value=""
         />
@@ -41,8 +38,7 @@ exports[`<CreateProduct/> renders and matches snapshot 1`] = `
         <input
           id="price"
           name="price"
-          placeholder="Price"
-          required=""
+          placeholder="price"
           type="number"
           value="0"
         />
@@ -55,13 +51,12 @@ exports[`<CreateProduct/> renders and matches snapshot 1`] = `
           id="description"
           name="description"
           placeholder="Description"
-          required=""
         />
       </label>
       <button
         type="submit"
       >
-        Submit
+        + Add Product
       </button>
     </fieldset>
   </form>
